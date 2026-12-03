@@ -99,6 +99,10 @@ _external_deps = struct(
     download_has_block_param = ge("7.1.0"),
     # Whether repository_ctx#download has the headers parameter, allowing arbitrary headers (#17829)
     download_has_headers_param = ge("7.1.0"),
+    # Whether repository_ctx.watch and module_ctx.watch accept multiple paths in one call.
+    # https://github.com/bazelbuild/bazel/commit/79b16d431f7be019ff9b23a8bb233e8aae96627a
+    # https://github.com/bazelbuild/bazel/commit/dfa2975fedf342d35012ef15632b9562c4515ec8
+    watch_supports_multiple_paths = ge_same_major("9.4.0") or ge("11.0.0-pre.20261201"),
     # Whether repository_ctx#extract has unicode filename extraction fix (#18448)
     extract_supports_unicode_filenames = ge("6.4.0"),
     # Whether the `bazel mod tidy` subcommand is available (#19674)
