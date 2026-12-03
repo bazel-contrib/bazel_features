@@ -21,7 +21,7 @@ jobs:
         id: checkout
         with:
           persist-credentials: false
-      - uses: &sty tamird/sty@14d05b98238e2c0bf7773c81bbeb209861a7145b
+      - uses: &sty tamird/sty@bb64d86f857c970d18b73b8255a40106fbf813ce
         with:
           advisory-pathspecs: |
             *.bzl
