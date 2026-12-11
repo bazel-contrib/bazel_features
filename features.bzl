@@ -4,9 +4,12 @@ load("@bazel_features_globals//:globals.bzl", "globals")
 load("//private:util.bzl", "ge", "ge_same_major", "gt", "incompatible", "lt")
 
 # Whether the toolchain types in @bazel_tools are aliases of the types in rules_cc, rules_java and
-# rules_python. The default will be flipped based on the Bazel version, with
-# --repo_env=BAZEL_INCOMPATIBLE_TOOLCHAIN_TYPES_IN_RULES=0|1 as an escape hatch.
-_TOOLCHAIN_TYPES_IN_RULES = incompatible("BAZEL_INCOMPATIBLE_TOOLCHAIN_TYPES_IN_RULES", default = False)
+# rules_python, with --repo_env=BAZEL_INCOMPATIBLE_TOOLCHAIN_TYPES_IN_RULES=0|1 as an escape hatch.
+# https://github.com/bazelbuild/bazel/commit/32bf5f437ae31038590d3c49af940559b2297566
+_TOOLCHAIN_TYPES_IN_RULES = incompatible(
+    "BAZEL_INCOMPATIBLE_TOOLCHAIN_TYPES_IN_RULES",
+    default = ge_same_major("10.0.0rc5") or ge("11.0.0-pre.20261212"),
+)
 
 _apple = struct(
     # From Bazel 8.0.0 on, the `xcode_version_flag` is available and the `XcodeVersionConfig`
