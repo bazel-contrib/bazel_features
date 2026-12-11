@@ -2,16 +2,23 @@
 
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("//:features.bzl", "bazel_features")
-load("//private:parse.bzl", "parse_version")
+load("//private:parse.bzl", "parse_versions")
 load("//private:util.bzl", "BAZEL_VERSION", "ge", "lt", "parse_incompatible_env")
 
 def _assert_lt(a, b):
-    if parse_version(a) >= parse_version(b):
+    pa, pb = parse_versions(a, b)
+    if pa >= pb:
         fail("expected '{}' to be less than '{}', but was not the case".format(a, b))
 
 def _assert_eq(a, b):
-    if parse_version(a) != parse_version(b):
+    pa, pb = parse_versions(a, b)
+    if pa != pb:
         fail("expected '{}' to be equal to '{}', but was not the case".format(a, b))
+
+def _assert_gt(a, b):
+    pa, pb = parse_versions(a, b)
+    if pa <= pb:
+        fail("expected '{}' to be greater than '{}', but was not the case".format(a, b))
 
 def _assert_incompatible_env(value, default, expected):
     actual = parse_incompatible_env("TEST_VAR", value, default)
@@ -30,6 +37,13 @@ def run_test(name):
     _assert_lt("6.0.0", "6.0.1")
     _assert_eq("6.0.0rc3", "6.0.0")
     _assert_lt("6.0.0-pre.20241113.4", "6.0.0rc3")
+    _assert_lt("6.0.0rc2", "6.0.0rc3")
+    _assert_eq("6.0.0rc3", "6.0.0rc3")
+    _assert_gt("6.0.0rc4", "6.0.0rc3")
+    _assert_lt("6.0.0rc9", "6.0.0rc10")
+    _assert_gt("6.0.0", "6.0.0rc3")
+    _assert_gt("6.0.1rc1", "6.0.0rc3")
+    _assert_lt("6.0.0rc3", "6.1.0rc1")
     _assert_lt("6.0.0-pre.20241105.2", "6.0.0-pre.20241113.4")
     _assert_lt("6.0.0 some build metadata", "6.1.0 some other build metadata")
     _assert_lt("6.0.0", "")
