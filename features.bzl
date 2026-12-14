@@ -8,7 +8,7 @@ load("//private:util.bzl", "ge", "ge_same_major", "gt", "incompatible", "lt")
 # https://github.com/bazelbuild/bazel/commit/32bf5f437ae31038590d3c49af940559b2297566
 _TOOLCHAIN_TYPES_IN_RULES = incompatible(
     "BAZEL_INCOMPATIBLE_TOOLCHAIN_TYPES_IN_RULES",
-    default = ge_same_major("10.0.0rc5") or ge("11.0.0-pre.20261212"),
+    default = ge_same_major("10.0.0") or ge("11.0.0-pre.20261212"),
 )
 
 _apple = struct(

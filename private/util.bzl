@@ -1,7 +1,7 @@
 """Internal-only utility functions."""
 
 load("@bazel_features_version//:version.bzl", "incompatible_env", "version")
-load(":parse.bzl", "parse_version", "parse_versions")
+load(":parse.bzl", "parse_version")
 
 BAZEL_VERSION = parse_version(version)
 
@@ -38,27 +38,22 @@ def incompatible(name, default):
     return parse_incompatible_env(name, incompatible_env.get(name), default)
 
 def le(v):
-    current, target = parse_versions(version, v)
-    return current <= target
+    return BAZEL_VERSION <= parse_version(v)
 
 def lt(v):
-    current, target = parse_versions(version, v)
-    return current < target
+    return BAZEL_VERSION < parse_version(v)
 
 def ne(v):
-    current, target = parse_versions(version, v)
-    return current != target
+    return BAZEL_VERSION != parse_version(v)
 
 def ge(v):
-    current, target = parse_versions(version, v)
-    return current >= target
+    return BAZEL_VERSION >= parse_version(v)
 
 def ge_same_major(v):
-    current, target = parse_versions(version, v)
+    pv = parse_version(v)
 
     # Version 1.2.3 parses to ([1, 2, 3], ...).
-    return current >= target and current[0][0] == target[0][0]
+    return BAZEL_VERSION >= pv and BAZEL_VERSION[0][0] == pv[0][0]
 
 def gt(v):
-    current, target = parse_versions(version, v)
-    return current > target
+    return BAZEL_VERSION > parse_version(v)
