@@ -138,6 +138,11 @@ _external_deps = struct(
     # Otherwise use `hasattr(module_ctx, "facts")`
     # https://github.com/bazelbuild/bazel/commit/0b3c45f46d144d07fd4d562f55069bba0cd49a09
     has_facts = ge("8.5.0"),
+    # Whether MODULE.bazel's flag_alias() takes effect across the module dependency graph.
+    # The directive was backported to 7.7.0 and 8.5.0 as a no-op stub.
+    # https://github.com/bazelbuild/bazel/commit/d7f6d293f16c373b4d3dbd12ec9cc3d08b63804e
+    # https://github.com/bazelbuild/bazel/commit/2bfac35e35dde199f3adcde4b2b9721cf3ac6d96
+    module_flag_alias = ge("9.0.0"),
 )
 
 _flags = struct(
